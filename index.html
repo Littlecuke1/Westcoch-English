@@ -1,0 +1,3296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WestCoastEnglish | 西海岸口语</title>
+
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#1A1A2E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="西海岸口语">
+  <meta name="description" content="每天学习地道的西海岸英语俚语和日常口语，从初中到流利开口">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --sunset-orange: #FF6B35;
+      --ocean-blue: #004E89;
+      --palm-green: #2D6A4F;
+      --sand: #FFF3E0;
+      --dark: #1A1A2E;
+      --light: #FAFAFA;
+      --accent-pink: #FF1493;
+      --gradient-westcoast: linear-gradient(135deg, #FF6B35 0%, #FF8C42 25%, #FFD93D 50%, #6BCB77 75%, #4D96FF 100%);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      background: rgba(26, 26, 46, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 0 24px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--gradient-westcoast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+    }
+
+    .logo span {
+      background: var(--gradient-westcoast);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: white;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient-westcoast);
+      border-radius: 2px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .streak-badge {
+      background: linear-gradient(135deg, #FF6B35, #FF8C42);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .streak-badge .fire { font-size: 16px; }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero {
+      min-height: 100vh;
+      padding-top: 64px;
+      background: linear-gradient(180deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(255,107,53,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(77,150,255,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255,20,147,0.08) 0%, transparent 60%);
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text h1 {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      color: white;
+    }
+
+    .hero-text h1 .highlight {
+      background: var(--gradient-westcoast);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--gradient-westcoast);
+      color: white;
+      box-shadow: 0 8px 30px rgba(255,107,53,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(255,107,53,0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .btn-outline:hover {
+      border-color: white;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 28px;
+      padding: 36px;
+      position: relative;
+    }
+
+    .daily-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .daily-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--sunset-orange);
+      font-weight: 700;
+    }
+
+    .daily-date {
+      color: rgba(255,255,255,0.5);
+      font-size: 14px;
+    }
+
+    .slang-card-main {
+      background: linear-gradient(135deg, rgba(255,107,53,0.15), rgba(255,140,66,0.08));
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255,107,53,0.2);
+    }
+
+    .slang-emoji { font-size: 48px; margin-bottom: 16px; }
+
+    .slang-english {
+      font-size: 36px;
+      font-weight: 900;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .slang-pronunciation {
+      color: rgba(255,255,255,0.6);
+      font-size: 18px;
+      font-style: italic;
+      margin-bottom: 16px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .slang-meaning {
+      color: rgba(255,255,255,0.9);
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .example-box {
+      background: rgba(0,0,0,0.3);
+      border-radius: 14px;
+      padding: 18px 22px;
+      border-left: 4px solid var(--sunset-orange);
+    }
+
+    .example-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--sunset-orange);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .example-text {
+      color: rgba(255,255,255,0.85);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .play-btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .play-btn {
+      background: var(--gradient-westcoast);
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+      font-size: 14px;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 25px rgba(255,107,53,0.4);
+    }
+
+    .play-btn.secondary {
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* ========== FEATURES SECTION ========== */
+    .features {
+      padding: 100px 24px;
+      background: var(--light);
+    }
+
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(255,107,53,0.1), rgba(77,150,255,0.1));
+      color: var(--sunset-orange);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    }
+
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    .feature-icon.orange { background: linear-gradient(135deg, rgba(255,107,53,0.15), rgba(255,107,53,0.05)); }
+    .feature-icon.blue { background: linear-gradient(135deg, rgba(77,150,255,0.15), rgba(77,150,255,0.05)); }
+    .feature-icon.green { background: linear-gradient(135deg, rgba(107,203,119,0.15), rgba(107,203,119,0.05)); }
+    .feature-icon.pink { background: linear-gradient(135deg, rgba(255,20,147,0.15), rgba(255,20,147,0.05)); }
+    .feature-icon.purple { background: linear-gradient(135deg, rgba(102,126,234,0.15), rgba(118,75,162,0.05)); }
+    .feature-icon.yellow { background: linear-gradient(135deg, rgba(255,217,61,0.2), rgba(255,217,61,0.05)); }
+
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      color: #666;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ========== DAILY SLANG SECTION ========== */
+    .daily-slang-section {
+      padding: 100px 24px;
+      background: linear-gradient(180deg, var(--dark) 0%, #16213E 100%);
+    }
+
+    .daily-slang-section .section-tag {
+      background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,20,147,0.1));
+      color: var(--sunset-orange);
+    }
+
+    .daily-slang-section .section-title {
+      color: white;
+    }
+
+    .daily-slang-section .section-subtitle {
+      color: rgba(255,255,255,0.6);
+    }
+
+    .slang-showcase {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .slang-item {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 28px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .slang-item:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-5px);
+      border-color: rgba(255,107,53,0.3);
+    }
+
+    .slang-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .slang-item-category {
+      background: rgba(255,107,53,0.2);
+      color: var(--sunset-orange);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .slang-item-emoji {
+      font-size: 32px;
+    }
+
+    .slang-item-word {
+      color: white;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .slang-item-phonetic {
+      color: rgba(255,255,255,0.4);
+      font-size: 14px;
+      font-style: italic;
+      font-family: 'Courier New', monospace;
+      margin-bottom: 12px;
+    }
+
+    .slang-item-desc {
+      color: rgba(255,255,255,0.65);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* 俚语卡片发音按钮 */
+    .slang-play-btn {
+      background: rgba(255,107,53,0.2);
+      border: 1px solid rgba(255,107,53,0.4);
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .slang-play-btn:hover {
+      background: var(--sunset-orange); transform: scale(1.15);
+      box-shadow: 0 0 12px rgba(255,107,53,0.5);
+    }
+    .slang-play-btn.playing {
+      animation: pulse-glow 0.8s ease-in-out infinite;
+    }
+    .slang-example-audio {
+      margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: rgba(255,255,255,0.5);
+    }
+    .slang-example-audio button {
+      background: rgba(77,150,255,0.15);
+      border: 1px solid rgba(77,150,255,0.3);
+      color: #4D96FF;
+      border-radius: 12px; padding: 2px 10px;
+      font-size: 12px; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .slang-example-audio button:hover { background: #4D96FF; color: white; }
+
+    /* ========== ESSENTIAL SPOKEN SECTION ========== */
+    .spoken-section {
+      padding: 100px 24px;
+      background: linear-gradient(180deg, #F8FAFC 0%, #EEF2FF 100%);
+    }
+
+    .spoken-section .section-tag {
+      background: linear-gradient(135deg, rgba(0,78,137,0.1), rgba(77,150,255,0.1));
+      color: var(--ocean-blue);
+    }
+
+    .scene-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 40px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .scene-tab {
+      background: white;
+      border: 2px solid #E5E7EB;
+      color: #666;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scene-tab:hover,
+    .scene-tab.active {
+      border-color: var(--ocean-blue);
+      color: var(--ocean-blue);
+      background: rgba(0,78,137,0.05);
+      box-shadow: 0 4px 15px rgba(0,78,137,0.1);
+    }
+
+    .spoken-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .spoken-card {
+      background: white;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .spoken-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 45px rgba(0,0,0,0.09);
+    }
+
+    .spoken-card-header {
+      background: linear-gradient(135deg, var(--ocean-blue), #1a75c1);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .spoken-card-title {
+      color: white;
+      font-weight: 800;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spoken-level-badge {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .spoken-phrases {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .phrase-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .phrase-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .phrase-play {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(0,78,137,0.08);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      transition: all 0.3s;
+      margin-top: 2px;
+    }
+
+    .phrase-play:hover {
+      background: var(--ocean-blue);
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .phrase-body { flex: 1; }
+
+    .phrase-en {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 3px;
+    }
+
+    .phrase-cn {
+      font-size: 13px;
+      color: #888;
+    }
+
+    .phrase-tip {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+
+    /* Conversation mini-scene */
+    .conv-mini {
+      background: #F8FAFC;
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-top: 12px;
+    }
+
+    .conv-line {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .conv-line:last-child { margin-bottom: 0; }
+
+    .conv-role {
+      font-weight: 800;
+      min-width: 42px;
+      flex-shrink: 0;
+    }
+
+    .conv-role.a { color: var(--ocean-blue); }
+    .conv-role.b { color: var(--palm-green); }
+
+    .conv-text { color: #444; }
+    .conv-text strong { color: var(--ocean-blue); }
+
+    /* ========== PRACTICE SECTION ========== */
+    .practice-section {
+      padding: 100px 24px;
+      background: var(--sand);
+    }
+
+    .practice-demo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 48px;
+      align-items: start;
+    }
+
+    /* Practice scene tabs */
+    .practice-scene-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 36px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .practice-tab {
+      background: white;
+      border: 2px solid #E5E7EB;
+      color: #666;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .practice-tab:hover,
+    .practice-tab.active {
+      border-color: var(--sunset-orange);
+      color: var(--sunset-orange);
+      background: rgba(255,107,53,0.05);
+      box-shadow: 0 4px 12px rgba(255,107,53,0.12);
+    }
+
+    .practice-scenes-container {
+      display: block;
+    }
+
+    .practice-scene-panel {
+      display: none;
+    }
+
+    .practice-scene-panel.active {
+      display: block;
+      animation: fadeInScene 0.4s ease;
+    }
+
+    @keyframes fadeInScene {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .conversation-demo {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 50px rgba(0,0,0,0.08);
+    }
+
+    .chat-header {
+      background: var(--dark);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--gradient-westcoast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .chat-name {
+      color: white;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .chat-status {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+      margin-left: auto;
+    }
+
+    .chat-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .message {
+      max-width: 82%;
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .message.bot {
+      background: #F3F4F6;
+      color: var(--dark);
+      align-self: flex-start;
+      border-bottom-left-radius: 6px;
+    }
+
+    .message.user {
+      background: var(--ocean-blue);
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 6px;
+    }
+
+    .message .sender {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.6;
+      margin-bottom: 4px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    /* 对话消息逐句发音按钮 */
+    .msg-play-btn {
+      background: none; border: none;
+      font-size: 14px; cursor: pointer;
+      opacity: 0.5; padding: 0 2px;
+      transition: all 0.2s; line-height: 1;
+      display: inline-flex; align-items: center;
+    }
+    .msg-play-btn:hover { opacity: 1; transform: scale(1.2); }
+    .message.user .msg-play-btn { color: rgba(255,255,255,0.7); }
+    .message.bot .msg-play-btn { color: var(--ocean-blue); }
+    .msg-play-btn.playing { animation: pulse-glow 0.6s ease-in-out infinite; }
+
+    .voice-input-bar {
+      background: #F8F9FA;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid #EEE;
+    }
+
+    .mic-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gradient-westcoast);
+      border: none;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .mic-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(255,107,53,0.35);
+    }
+
+    .mic-hint {
+      color: #999;
+      font-size: 13px;
+      flex: 1;
+    }
+
+    .tips-panel {
+      background: white;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 10px 50px rgba(0,0,0,0.08);
+    }
+
+    .tips-panel h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tip-item {
+      display: flex;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid #F0F0F0;
+    }
+
+    .tip-item:last-child { border-bottom: none; }
+
+    .tip-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--gradient-westcoast);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .tip-content h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .tip-content p {
+      font-size: 14px;
+      color: #777;
+    }
+
+    /* ========== FOOTER CTA ========== */
+    .footer-cta {
+      padding: 100px 24px;
+      background: var(--dark);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-cta::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, rgba(255,107,53,0.08) 0%, transparent 70%);
+    }
+
+    .footer-cta > * { position: relative; z-index: 1; }
+
+    .footer-cta h2 {
+      font-size: 48px;
+      font-weight: 900;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .footer-cta p {
+      font-size: 18px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 40px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .footer-stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 60px;
+    }
+
+    .stat { text-align: center; }
+
+    .stat-num {
+      font-size: 42px;
+      font-weight: 900;
+      background: var(--gradient-westcoast);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      color: rgba(255,255,255,0.5);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; gap: 48px; text-align: center; }
+      .hero-text p { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .slang-showcase { grid-template-columns: repeat(2, 1fr); }
+      .practice-demo { grid-template-columns: 1fr; }
+      .spoken-grid { grid-template-columns: 1fr; }
+      .practice-scene-tabs { gap: 6px; }
+      .practice-tab { padding: 8px 14px; font-size: 12px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.show { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--dark); padding: 20px; gap: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+      .hero-text h1 { font-size: 36px; }
+      .section-title { font-size: 32px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .slang-showcase { grid-template-columns: 1fr; }
+      .footer-cta h2 { font-size: 32px; }
+      .footer-stats { gap: 30px; flex-wrap: wrap; }
+      .stat-num { font-size: 32px; }
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255,107,53,0.3); }
+      50% { box-shadow: 0 0 40px rgba(255,107,53,0.6); }
+    }
+
+    .floating { animation: float 4s ease-in-out infinite; }
+    .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+    /* ========== DAILY UPDATE SYSTEM ========== */
+    .daily-update-bar {
+      background: linear-gradient(135deg, var(--dark) 0%, #16213E 100%);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255,107,53,0.2);
+    }
+
+    .update-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,0.8);
+      font-size: 14px;
+    }
+
+    .update-info .live-dot {
+      width: 10px;
+      height: 10px;
+      background: #4ADE80;
+      border-radius: 50%;
+      animation: livePulse 1.5s ease infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(74,222,128,0.5); }
+      50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(74,222,128,0); }
+    }
+
+    .countdown-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,107,53,0.15);
+      padding: 8px 18px;
+      border-radius: 50px;
+      border: 1px solid rgba(255,107,53,0.3);
+    }
+
+    .countdown-label { color: var(--sunset-orange); font-weight: 700; font-size: 13px; white-space: nowrap; }
+
+    .countdown-time {
+      color: white;
+      font-weight: 800;
+      font-size: 16px;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 1px;
+    }
+
+    .next-preview {
+      color: rgba(255,255,255,0.5);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .next-preview strong { color: var(--sunset-orange); font-weight: 700; }
+
+    /* Tomorrow preview card in hero */
+    .tomorrow-teaser {
+      margin-top: 16px;
+      background: rgba(77,150,255,0.08);
+      border: 1px dashed rgba(77,150,255,0.3);
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .tomorrow-teaser:hover { background: rgba(77,150,255,0.12); border-color: rgba(77,150,255,0.5); }
+
+    .tomorrow-label { font-size: 12px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+
+    .tomorrow-word { font-size: 17px; font-weight: 800; color: rgba(255,255,255,0.85); }
+
+    .tomorrow-arrow { color: var(--sunset-orange); font-size: 18px; }
+
+    /* Weekly schedule strip */
+    .weekly-schedule {
+      background: white;
+      border-radius: 22px;
+      padding: 28px 32px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      margin-top: 48px;
+    }
+
+    .schedule-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+    }
+
+    .schedule-day {
+      text-align: center;
+      padding: 14px 8px;
+      border-radius: 14px;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .schedule-day.today {
+      background: linear-gradient(135deg, rgba(255,107,53,0.12), rgba(255,140,66,0.06));
+      border: 2px solid var(--sunset-orange);
+    }
+
+    .schedule-day.passed { opacity: 0.45; }
+
+    .schedule-day-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .schedule-day.today .schedule-day-name { color: var(--sunset-orange); }
+
+    .schedule-day-topic {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.35;
+    }
+
+    .schedule-day-icon { font-size: 22px; margin-top: 4px; }
+
+    /* ========== MOBILE MENU TOGGLE ========== */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-menu-btn { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#" class="logo">
+      <div class="logo-icon">🌴</div>
+      <span>WestCoastEnglish</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#section-hero" class="active" onclick="scrollToSection('section-hero', this); return false;">首页</a></li>
+      <li><a href="#section-slang" onclick="scrollToSection('section-slang', this); return false;">每日俚语</a></li>
+      <li><a href="#section-spoken" onclick="scrollToSection('section-spoken', this); return false;" style="color:var(--ocean-blue);">日常口语</a></li>
+      <li><a href="#section-practice" onclick="scrollToSection('section-practice', this); return false;">口语练习</a></li>
+      <li><a href="#section-features" onclick="scrollToSection('section-features', this); return false;">课程</a></li>
+      <li><a href="#" onclick="alert('社区功能即将上线，敬请期待！🌴'); return false;">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="streak-badge"><span class="fire">🔥</span> 连续 7 天</div>
+      <div class="avatar">我</div>
+    </div>
+    <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')">☰</button>
+  </nav>
+
+  <!-- DAILY UPDATE BAR -->
+  <div class="daily-update-bar" id="dailyUpdateBar">
+    <div class="update-info">
+      <span class="live-dot"></span>
+      <span>📅 今日内容已更新 · Day <strong id="dayOfYear">--</strong> of 365</span>
+    </div>
+    <div class="countdown-box">
+      <span class="countdown-label">⏰ 距下次更新</span>
+      <span class="countdown-time" id="countdownTimer">00:00:00</span>
+    </div>
+    <div class="next-preview">
+      明日预告: <strong id="nextDayPreview">加载中...</strong> 🌙
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="section-hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>说一口<br><span class="highlight">西海岸味儿</span>的<br>流利英语 🌊</h1>
+        <p>每天学习地道的美国俚语，像加州人一样自然对话。从初中水平到自信开口，我们陪你每一步。</p>
+        <div class="hero-actions">
+          <a href="#section-slang" onclick="scrollToSection('section-slang', this); return false;" class="btn btn-primary">🚀 开始今日学习</a>
+          <a href="#section-features" onclick="scrollToSection('section-features', this); return false;" class="btn btn-outline">📺 看看怎么学</a>
+        </div>
+      </div>
+
+      <!-- 今日俚语卡片 -->
+      <div class="hero-card floating">
+        <div class="daily-header">
+          <div class="daily-label">✨ 今日俚语 · Daily Slang</div>
+          <div class="daily-date" id="todayDate"></div>
+        </div>
+        <div class="slang-card-main">
+          <div class="slang-emoji">😎</div>
+          <div class="slang-english">"Chill"</div>
+          <div class="slang-pronunciation">/tʃɪl/</div>
+          <div class="slang-meaning">
+            放松、冷静、别紧张。在西海岸，这个词几乎万能——可以表示"好的"、"没问题"、"很酷"，也可以是动词"放松一下"。
+          </div>
+          <div class="example-box">
+            <div class="example-label">💬 例句 Example</div>
+            <div class="example-text">
+              "Hey man, just <strong>chill</strong>. We got this!"<br>
+              （兄弟，放轻松！我们能搞定的！）
+            </div>
+          </div>
+          <div class="play-btn-row">
+            <button class="play-btn pulse-glow" onclick="playAudio('chill')">▶️ 听发音</button>
+            <button class="play-btn secondary" onclick="showMore()">📖 更多例句</button>
+          </div>
+        </div>
+        <div class="tomorrow-teaser" onclick="showTomorrowPreview()">
+          <div>
+            <div class="tomorrow-label">🌙 明日预告 Tomorrow</div>
+            <div class="tomorrow-word" id="heroTomorrowWord">加载中...</div>
+          </div>
+          <span class="tomorrow-arrow">→</span>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="section-features">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-tag">核心特色 Features</div>
+        <h2 class="section-title">为什么选择西海岸？</h2>
+        <p class="section-subtitle">不只是学英语，更是学一种生活方式。每天进步一点点，口语自然溜起来~</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon orange">🗣️</div>
+          <h3>每日地道俚语</h3>
+          <p>每天更新一个西海岸常用俚语，从基础到进阶，让你说话自带加州范儿。附真人发音和真实场景例句。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon blue">🎙️</div>
+          <h3>AI 口语陪练</h3>
+          <p>和 AI 进行真实对话练习，它听得懂你说的每一句话，还会纠正你的发音和语法，就像有个美国朋友随时在线。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon green">📅</div>
+          <h3>每天不一样</h3>
+          <p>周一到周日内容各不相同：周一俚语日、周三场景对话、周五电影台词、周末轻松挑战……永远不会腻！</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon pink">🎯</div>
+          <h3>适合你的难度</h3>
+          <p>从初高中英语水平起步，循序渐进。每个词汇都标注难度等级，你可以按自己的节奏来，不焦虑不赶进度。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon purple">🏆</div>
+          <h3>打卡 & 成就系统</h3>
+          <p>连续学习获得火焰徽章，完成挑战解锁成就。看着自己的成长轨迹超有成就感！和朋友比拼谁更坚持~</p>
+        </div>
+          <div class="feature-card">
+          <div class="feature-icon yellow">📱</div>
+          <h3>手机电脑同步</h3>
+          <p>在电脑上学完，手机上继续练。碎片时间也能用——等车、排队、睡前，打开就能学两分钟。</p>
+        </div>
+      </div>
+
+      <!-- Weekly Schedule -->
+      <div class="weekly-schedule">
+        <div class="schedule-title">📆 每日更新计划 · Weekly Content Schedule</div>
+        <div class="schedule-grid" id="scheduleGrid">
+          <!-- Generated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY SLANG SHOWCASE -->
+  <section class="daily-slang-section" id="section-slang">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-tag">🔥 本周热词 Weekly Hot</div>
+        <h2 class="section-title">最近大家都在学这些</h2>
+        <p class="section-subtitle">精选最实用的西海岸表达，学会一个就是一个</p>
+      </div>
+      <div class="slang-showcase">
+        <div class="slang-item" onclick="speakSlang('Lit', 'lit')">
+          <div class="slang-item-header">
+            <span class="slang-item-category">日常必备</span>
+            <span class="slang-item-emoji">🔥</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="slang-item-word">Lit</div>
+            <button class="slang-play-btn" onclick="event.stopPropagation(); speakSlang('Lit', 'lit')" title="听发音">▶️</button>
+          </div>
+          <div class="slang-item-phonetic">/lɪt/</div>
+          <div class="slang-item-desc">超级棒、太燃了、炸裂。形容某件事或某个地方特别精彩。</div>
+          <div class="slang-example-audio">
+            🔊 "That party was lit!" — 那个派对太燃了！
+            <button onclick="event.stopPropagation(); speakSentence('That party was lit!')">▶</button>
+          </div>
+        </div>
+        <div class="slang-item" onclick="speakSlang('Bet', 'bet')">
+          <div class="slang-item-header">
+            <span class="slang-item-category">社交达人</span>
+            <span class="slang-item-emoji">💯</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="slang-item-word">Bet</div>
+            <button class="slang-play-btn" onclick="event.stopPropagation(); speakSlang('Bet', 'bet')" title="听发音">▶️</button>
+          </div>
+          <div class="slang-item-phonetic">/bɛt/</div>
+          <div class="slang-item-desc">好的、没问题、一言为定。相当于 "You bet" 的缩写版。</div>
+          <div class="slang-example-audio">
+            🔊 "Bet! I'll be there at 8." — 一言为定！我8点到。
+            <button onclick="event.stopPropagation(); speakSentence('Bet! I will be there at 8.')">▶</button>
+          </div>
+        </div>
+        <div class="slang-item" onclick="speakSlang('Salty', 'salty')">
+          <div class="slang-item-header">
+            <span class="slang-item-category">态度表达</span>
+            <span class="slang-item-emoji">😤</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="slang-item-word">Salty</div>
+            <button class="slang-play-btn" onclick="event.stopPropagation(); speakSlang('Salty', 'salty')" title="听发音">▶️</button>
+          </div>
+          <div class="slang-item-phonetic">/'sɔlti/</div>
+          <div class="slang-item-desc">因为小事而生气、吃醋或不满。形容一个人"酸了"。</div>
+          <div class="slang-example-audio">
+            🔊 "Don't get salty, it's just a game." — 别酸嘛，只是个游戏。
+            <button onclick="event.stopPropagation(); speakSentence('Do not get salty, it is just a game.')">▶</button>
+          </div>
+        </div>
+        <div class="slang-item" onclick="speakSlang('GOAT', 'G.O.A.T.')">
+          <div class="slang-item-header">
+            <span class="slang-item-category">赞美用语</span>
+            <span class="slang-item-emoji">✨</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="slang-item-word">Goat</div>
+            <button class="slang-play-btn" onclick="event.stopPropagation(); speakSlang('GOAT', 'goat')" title="听发音">▶️</button>
+          </div>
+          <div class="slang-item-phonetic">/goʊt/</div>
+          <div class="slang-item-desc">Greatest of All Time，史上最强。用来夸某人或某事太牛了。</div>
+          <div class="slang-example-audio">
+            🔊 "LeBron is the GOAT of basketball!" — 詹姆斯是篮球史最强！
+            <button onclick="event.stopPropagation(); speakSentence('LeBron is the GOAT of basketball!')">▶</button>
+          </div>
+        </div>
+        <div class="slang-item" onclick="speakSlang('No cap', 'no cap')">
+          <div class="slang-item-header">
+            <span class="slang-item-category">拒绝表达</span>
+            <span class="slang-item-emoji">🙅</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="slang-item-word">No cap</div>
+            <button class="slang-play-btn" onclick="event.stopPropagation(); speakSlang('No cap', 'no cap')" title="听发音">▶️</button>
+          </div>
+          <div class="slang-item-phonetic">/noʊ kæp/</div>
+          <div class="slang-item-desc">不开玩笑、真的、说实话。"Cap" 意思是说谎。</div>
+          <div class="slang-example-audio">
+            🔊 "No cap, this is the best burger ever." — 不吹不黑，这是最好吃的汉堡。
+            <button onclick="event.stopPropagation(); speakSentence('No cap, this is the best burger ever.')">▶</button>
+          </div>
+        </div>
+        <div class="slang-item" onclick="speakSlang('Vibe', 'vibe')">
+          <div class="slang-item-header">
+            <span class="slang-item-category">生活态度</span>
+            <span class="slang-item-emoji">☀️</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="slang-item-word">Vibe</div>
+            <button class="slang-play-btn" onclick="event.stopPropagation(); speakSlang('Vibe', 'vibe')" title="听发音">▶️</button>
+          </div>
+          <div class="slang-item-phonetic">/vaɪb/</div>
+          <div class="slang-item-desc">氛围、感觉。"Good vibe" 就是氛围很好、让人舒服的意思。</div>
+          <div class="slang-example-audio">
+            🔊 "I love the vibe here." — 我喜欢这里的氛围。
+            <button onclick="event.stopPropagation(); speakSentence('I love the vibe here.')">▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESSENTIAL SPOKEN ENGLISH -->
+  <section class="spoken-section" id="section-spoken">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-tag">💬 地道日常口语 Essential Spoken</div>
+        <h2 class="section-title">这些才是每天真正用得上的</h2>
+        <p class="section-subtitle">课本上学不到的美国人每天都在说的表达，从打招呼到闲聊，全场景覆盖。适合初中到高中英语基础。</p>
+      </div>
+
+      <!-- 场景切换标签 -->
+      <div class="scene-tabs">
+        <button class="scene-tab active" onclick="switchScene(this, 'greeting')">👋 问候 & 打招呼</button>
+        <button class="scene-tab" onclick="switchScene(this, 'daily')">🏪 日常购物 & 点餐</button>
+        <button class="scene-tab" onclick="switchScene(this, 'feeling')">😊 表达感受 & 情绪</button>
+        <button class="scene-tab" onclick="switchScene(this, 'social')">🎉 社交 & 聊天</button>
+        <button class="scene-tab" onclick="switchScene(this, 'travel')">✈️ 出行 & 问路</button>
+      </div>
+
+      <!-- 场景1: 问候打招呼 -->
+      <div id="scene-greeting" class="spoken-grid">
+        <div class="spoken-card">
+          <div class="spoken-card-header">
+            <span class="spoken-card-title">👋 基础问候 · Greetings</span>
+            <span class="spoken-level-badge">⭐ 入门</span>
+          </div>
+          <div class="spoken-phrases">
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('How\'s it going?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">How's it going? <span class="phrase-tip">比 How are you 更地道</span></div>
+                <div class="phrase-cn">最近怎么样？/ 你好吗？</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('What\'s up?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">What's up? / What's good?</div>
+                <div class="phrase-cn">干嘛呢？/ 最近咋样？（年轻人最常用）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Long time no see!')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Long time no see!</div>
+                <div class="phrase-cn">好久不见！</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('How have you been?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">How have you been?</div>
+                <div class="phrase-cn">你最近过得如何？（一段时间没见时用）</div>
+              </div>
+            </div>
+            <div class="conv-mini">
+              <div class="conv-line"><span class="conv-role a">A:</span> <span class="conv-text">Hey! <strong>What's up?</strong></span></div>
+              <div class="conv-line"><span class="conv-role b">B:</span> <span class="conv-text">Not much! <strong>How's it going</strong> with you?</span></div>
+              <div class="conv-line"><span class="conv-role a">A:</span> <span class="conv-text">Pretty good! <strong>Can't complain.</strong></span></div>
+              <div style="font-size:11px; color:#999; margin-top:8px;">💡 "Can't complain" = 挺好的、没什么可抱怨的（非常地道的回答）</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spoken-card">
+          <div class="spoken-card-header">
+            <span class="spoken-card-title">🔄 回复问候 · Responses</span>
+            <span class="spoken-level-badge">⭐ 入门</span>
+          </div>
+          <div class="spoken-phrases">
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('I\'m doing great, thanks!')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">I'm doing great, thanks!</div>
+                <div class="phrase-cn">我挺好的，谢谢！（比 I'm fine 更自然）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Couldn\'t be better!')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Couldn't be better!</div>
+                <div class="phrase-cn">不能再好了！/ 好极了！（很热情的回答）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Same old, same old.')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Same old, same old. <span class="phrase-tip">超实用！</span></div>
+                <div class="phrase-cn">老样子、老套路。（表示生活没啥变化）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Hanging in there.')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Hanging in there.</div>
+                <div class="phrase-cn">还行吧，凑合。（状态一般时的回答）</div>
+              </div>
+            </div>
+            <div class="conv-mini">
+              <div class="conv-line"><span class="conv-role a">A:</span> <span class="conv-text"><strong>How's everything</strong> going?</span></div>
+              <div class="conv-line"><span class="conv-role b">B:</span> <span class="conv-text">Oh, <strong>same old, same old</strong>. You know how it is.</span></div>
+              <div class="conv-line"><span class="conv-role a">A:</span> <span class="conv-text">Ha! I feel that. At least the weekend's coming!</span></div>
+              <div style="font-size:11px; color:#999; margin-top:8px;">💡 "I feel that" = 我太懂了/深有同感</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 场景2: 日常购物点餐 -->
+      <div id="scene-daily" class="spoken-grid" style="display:none;">
+        <div class="spoken-card">
+          <div class="spoken-card-header">
+            <span class="spoken-card-title">🍔 点餐 & 咖啡店 Ordering Food</span>
+            <span class="spoken-level-badge">⭐⭐ 初级</span>
+          </div>
+          <div class="spoken-phrases">
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('What do you recommend?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">What do you recommend?</div>
+                <div class="phrase-cn">你有什么推荐的吗？（不知道点什么时用）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('I\'ll have the..., please.')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">I'll have the [菜品名], please.</div>
+                <div class="phrase-cn">我要这个……谢谢。（最标准点餐句式）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Can I get that to go?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Can I get that to go? <span class="phrase-tip">必背</span></div>
+                <div class="phrase-cn">可以打包带走吗？</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('For here, please.')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">For here, please.</div>
+                <div class="phrase-cn">在这吃。（对应 to go）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Could I get a refill?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Could I get a refill?</div>
+                <div class="phrase-cn">可以续杯吗？（星巴克等咖啡店常用）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spoken-card">
+          <div class="spoken-card-header">
+            <span class="spoken-card-title">🛒 购物 & 结账 Shopping</span>
+            <span class="spoken-level-badge">⭐⭐ 初级</span>
+          </div>
+          <div class="spoken-phrases">
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Do you have this in a different size/color?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Do you have this in another size/color?</div>
+                <div class="phrase-cn">这个有别的尺码/颜色吗？</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('I\'m just looking, thanks.')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">I'm just looking, thanks. <span class="phrase-tip">防尬聊神器</span></div>
+                <div class="phrase-cn">我就随便看看，谢谢。（导购过来时用）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Does this come with a warranty?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Does this come with a warranty?</div>
+                <div class="phrase-cn">这个有保修吗？</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('I\'d like to return this.')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">I'd like to return this.</div>
+                <div class="phrase-cn">我想退这个。</div>
+              </div>
+            </div>
+            <div class="conv-mini">
+              <div class="conv-line"><span class="conv-role b">店员:</span> <span class="conv-text">Did you find everything OK?</span></div>
+              <div class="conv-line"><span class="conv-role a">你:</span> <span class="conv-text">Yes! And <strong>I'll take these two</strong>.</span></div>
+              <div class="conv-line"><span class="conv-role b">店员:</span> <span class="conv-text">Great! Would that be cash or card?</span></div>
+              <div class="conv-line"><span class="conv-role a">你:</span> <span class="conv-text"><strong>Card, please.</strong></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 场景3: 表达感受情绪 -->
+      <div id="scene-feeling" class="spoken-grid" style="display:none;">
+        <div class="spoken-card">
+          <div class="spoken-card-header">
+            <span class="spoken-card-title">😊 积极情绪 · Positive Feelings</span>
+            <span class="spoken-level-badge">⭐⭐ 初级</span>
+          </div>
+          <div class="spoken-phrases">
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('I\'m really looking forward to it!')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">I'm really looking forward to it!</div>
+                <div class="phrase-cn">我真的很期待！（比 I hope 更有感情色彩）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('That makes my day!')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">That makes my day! <span class="phrase-tip">暖心必备</span></div>
+                <div class="phrase-cn">这让我今天好开心！/ 这太让我感动了！</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('I couldn\'t be happier!')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">I couldn't be happier!</div>
+                <div class="phrase-cn">我开心到不行了！/ 我再幸福不过了！</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('I\'m so relieved!')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">I'm so relieved!</div>
+                <div class="phrase-cn">我终于松了一口气！（事情解决后的感觉）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('You made my day!')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">You made my day!</div>
+                <div class="phrase-cn">你让我今天超开心！（感谢某人做了好事）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spoken-card">
+          <div class="spoken-card-header">
+            <span class="spoken-card-title">😔 消极情绪 & 安慰 · Negative & Comforting</span>
+            <span class="spoken-level-badge">⭐⭐ 初级</span>
+          </div>
+          <div class="spoken-phrases">
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('I\'m having a rough day.')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">I'm having a rough day. <span class="phrase-tip">高频表达</span></div>
+                <div class="phrase-cn">我今天过得很不顺/挺糟糕的。</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('I\'m feeling a bit down today.')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">I'm feeling a bit down today.</div>
+                <div class="phrase-cn">我今天心情有点低落。</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('It\'s not the end of the world.')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">It's not the end of the world.</div>
+                <div class="phrase-cn">这不是世界末日。（安慰别人或自己）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Everything will work out fine.')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Everything will work out fine.</div>
+                <div class="phrase-cn">一切都会好起来的。（安慰他人）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Hang in there!')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Hang in there! <span class="phrase-tip">温暖鼓励</span></div>
+                <div class="phrase-cn">坚持住！/ 别放弃！（鼓励遇到困难的人）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 场景4: 社交聊天 -->
+      <div id="scene-social" class="spoken-grid" style="display:none;">
+        <div class="spoken-card">
+          <div class="spoken-card-header">
+            <span class="spoken-card-title">🗣️ 发起聊天 & 接话 Starting Conversations</span>
+            <span class="spoken-level-badge">⭐⭐⭐ 中级</span>
+          </div>
+          <div class="spoken-phrases">
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Did you hear about...?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Did you hear about...?</div>
+                <div class="phrase-cn">你听说……了吗？（开启话题的好方式）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Guess what?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Guess what?</div>
+                <div class="phrase-cn">猜猜看？/ 告诉你个事！（引起注意）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('No way! Are you serious?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">No way! Are you serious? <span class="phrase-tip">反应神技</span></div>
+                <div class="phrase-cn">不会吧！真的假的？！（惊讶反应）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Tell me about it!')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Tell me about it!</div>
+                <div class="phrase-cn">谁说不是呢！（强烈认同对方）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('You won\'t believe this...')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">You won't believe this...</div>
+                <div class="phrase-cn">你绝对不敢相信……（讲八卦/奇闻开头）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spoken-card">
+          <div class="spoken-card-header">
+            <span class="spoken-card-title">🤝 邀请 & 婉拒 Invitations & Declining</span>
+            <span class="spoken-level-badge">⭐⭐⭐ 中级</span>
+          </div>
+          <div class="spoken-phrases">
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Are you free this weekend?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Are you free this weekend?</div>
+                <div class="phrase-cn">你这周末有空吗？</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Do you want to grab a bite?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Do you want to grab a bite? <span class="phrase-tip">超级实用</span></div>
+                <div class="phrase-cn">要不要一起去吃点东西？（比 let's eat 更地道）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('I\'d love to, but...')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">I'd love to, but...</div>
+                <div class="phrase-cn">我很想去，但是……（礼貌拒绝的标准开场）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Maybe another time?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Maybe another time?</div>
+                <div class="phrase-cn">下次再说吧？（拒绝后给个台阶）</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Rain check?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Rain check? <span class="phrase-tip">美式经典</span></div>
+                <div class="phrase-cn">改天行吗？（不能参加但想下次约）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 场景5: 出行问路 -->
+      <div id="scene-travel" class="spoken-grid" style="display:none;">
+        <div class="spoken-card">
+          <div class="spoken-card-header">
+            <span class="spoken-card-title">🗺️ 问路 & 交通 Asking Directions</span>
+            <span class="spoken-level-badge">⭐⭐ 初级</span>
+          </div>
+          <div class="spoken-phrases">
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Excuse me, could you tell me how to get to...?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Excuse me, could you tell me how to get to...?</div>
+                <div class="phrase-cn">不好意思，请问去……怎么走？</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Is it within walking distance?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Is it within walking distance? <span class="phrase-tip">旅行必备</span></div>
+                <div class="phrase-cn">走路能到吗？</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Which way is downtown?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Which way is downtown?</div>
+                <div class="phrase-cn">往哪边是市中心方向？</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Where can I catch a taxi/Uber?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Where can I catch a taxi / Uber?</div>
+                <div class="phrase-cn">哪里可以打车/叫 Uber？</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('I think I\'m lost. Could you help me?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">I think I'm lost. Could you help me?</div>
+                <div class="phrase-cn">我想我迷路了，能帮帮我吗？</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spoken-card">
+          <div class="spoken-card-header">
+            <span class="spoken-card-title">✈️ 机场 & 酒店 Airport & Hotel</span>
+            <span class="spoken-level-badge">⭐⭐ 初级</span>
+          </div>
+          <div class="spoken-phrases">
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Where is baggage claim?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Where is baggage claim?</div>
+                <div class="phrase-cn">行李提取处在哪儿？</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Is my flight on time?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Is my flight on time?</div>
+                <div class="phrase-cn">我的航班准时吗？</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('I have a reservation under the name...')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">I have a reservation under the name...</div>
+                <div class="phrase-cn">我用……的名字预订了房间。</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('What time is checkout?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">What time is checkout?</div>
+                <div class="phrase-cn">退房时间是几点？</div>
+              </div>
+            </div>
+            <div class="phrase-row">
+              <button class="phrase-play" onclick="speak('Could I get a wake-up call for 7am?')">▶</button>
+              <div class="phrase-body">
+                <div class="phrase-en">Could I get a wake-up call for 7 am?</div>
+                <div class="phrase-cn">可以给我设一个早上7点的叫醒电话吗？</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE DEMO -->
+  <section class="practice-section" id="section-practice">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-tag">🎙️ 实战演练 Practice</div>
+        <h2 class="section-title">开口说出来才算真会</h2>
+        <p class="section-subtitle">模拟真实对话场景，AI 即时反馈，让你的口语越练越自信</p>
+      </div>
+      <!-- 场景切换标签 -->
+      <div class="practice-scene-tabs">
+        <button class="practice-tab active" onclick="switchPractice(this, 'scene1')">😎 俚语对话</button>
+        <button class="practice-tab" onclick="switchPractice(this, 'scene2')">☕ 咖啡店点餐</button>
+        <button class="practice-tab" onclick="switchPractice(this, 'scene3')">🛍️ 购物退换</button>
+        <button class="practice-tab" onclick="switchPractice(this, 'scene4')">✈️ 出行问路</button>
+      </div>
+
+      <div class="practice-scenes-container">
+
+        <!-- ====== 场景1: 俚语对话（原内容）====== -->
+        <div id="practice-scene1" class="practice-scene-panel active">
+          <div class="practice-demo">
+            <div class="conversation-demo">
+              <div class="chat-header">
+                <div class="chat-avatar">🤖</div>
+                <div>
+                  <div class="chat-name">West Coast Buddy · 俚语练习</div>
+                  <div class="practice-status" style="font-size:11px;color:#4ADE80;">点击🎤开始对话练习</div>
+                </div>
+                <div class="chat-status"></div>
+              </div>
+              <div class="chat-body">
+                <div class="message bot">
+                  <div class="sender">Buddy <button class="msg-play-btn" onclick="playMsg(this, 'Yo! What is up! Today want to chat? Try making a sentence with chill.')">▶</button></div>
+                  Yo! What's up! 👋 今天想聊点什么？试试用刚学的 "chill" 造个句子？
+                </div>
+                <div class="message user">
+                  <div class="sender">我 <button class="msg-play-btn" onclick="playMsg(this, 'Um... I need to chill out today because I am so tired.')">▶</button></div>
+                  Um... I need to chill out today because I'm so tired.
+                </div>
+                <div class="message bot">
+                  <div class="sender">Buddy <button class="msg-play-btn" onclick="playMsg(this, 'Nice! You used it perfectly! Chill out means relax. You can also say: Just chill, bro!')">▶</button></div>
+                  🔥 Nice! 用得很棒！<br>"chill out" = 放松一下，完全正确。<br><br>💡 <strong>进阶用法：</strong> 你还可以说 "Just chill, bro!" 表示让朋友别紧张~
+                </div>
+                <div class="message user">
+                  <div class="sender">我 <button class="msg-play-btn" onclick="playMsg(this, 'Just chill, bro! I got it!')">▶</button></div>
+                  Just chill, bro! I got it!
+                </div>
+                <div class="message bot">
+                  <div class="sender">Buddy <button class="msg-play-btn" onclick="playMsg(this, 'Perfect! Your English already has that West Coast vibe now! Keep it up!')">▶</button></div>
+                  😎 完美！你现在说话已经很有西海岸那味儿了！继续保持！
+                </div>
+              </div>
+              <div class="voice-input-bar">
+                <button class="mic-btn" onclick="toggleMic()">🎤</button>
+                <span class="mic-hint">点击麦克风开始语音回答...</span>
+              </div>
+            </div>
+
+            <div class="tips-panel">
+              <h3>📝 本场景要点 Summary</h3>
+              <div class="tip-item">
+                <div class="tip-num">🔥</div>
+                <div class="tip-content">
+                  <h4>"Chill" 的多种用法</h4>
+                  <p>Chill / Chill out / Just chill — 放松、冷静、别紧张，加州人万能词</p>
+                </div>
+              </div>
+              <div class="tip-item">
+                <div class="tip-num">💡</div>
+                <div class="tip-content">
+                  <h4>地道回答技巧</h4>
+                  <p>"I got it" = 我懂了/没问题。比 "I understand" 更口语化</p>
+                </div>
+              </div>
+              <div class="tip-item">
+                <div class="tip-num">🎯</div>
+                <div class="tip-content">
+                  <h4>练习建议</h4>
+                  <p>试着用 "chill" 描述你今天的状态，越具体越好</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== 场景2: 咖啡店点餐 ====== -->
+        <div id="practice-scene2" class="practice-scene-panel">
+          <div class="practice-demo">
+            <div class="conversation-demo">
+              <div class="chat-header">
+                <div class="chat-avatar" style="background:linear-gradient(135deg,#8B4513,#D2691E)">☕</div>
+                <div>
+                  <div class="chat-name">Barista (咖啡师) · Ordering at a Cafe</div>
+                  <div class="practice-status" style="font-size:11px;color:#4ADE80;">点击🎤开始角色扮演</div>
+                </div>
+                <div class="chat-status"></div>
+              </div>
+              <div class="chat-body">
+                <div class="message bot">
+                  <div class="sender">Barista <button class="msg-play-btn" onclick="playMsg(this, 'Hi there! Welcome to Coast Coffee! What can I get for you today?')">▶</button></div>
+                  Hi there! Welcome to Coast Coffee ☕ What can I get for you today?
+                </div>
+                <div class="message user">
+                  <div class="sender">我 <button class="msg-play-btn" onclick="playMsg(this, 'Hi! What do you recommend? I have never been here before.')">▶</button></div>
+                  Hi! <strong>What do you recommend?</strong> I've never been here before.
+                </div>
+                <div class="message bot">
+                  <div class="sender">Barista <button class="msg-play-btn" onclick="playMsg(this, 'Oh, you are in for a treat! Our Cold Brew is super popular. Or if you like something sweet, the Caramel Latte is amazing!')">▶</button></div>
+                  Oh, you're in for a treat! Our <strong>Cold Brew</strong> is super popular, or if you like something sweet, the <strong>Caramel Latte</strong> is amazing! 🍯
+                </div>
+                <div class="message user">
+                  <div class="sender">我 <button class="msg-play-btn" onclick="playMsg(this, 'The Caramel Latte sounds great! I will have that please. A large one.')">▶</button></div>
+                  The Caramel Latte sounds great! <strong>I'll have that, please.</strong> A large one.
+                </div>
+                <div class="message bot">
+                  <div class="sender">Barista <button class="msg-play-btn" onclick="playMsg(this, 'Great choice! Large Caramel Latte. Anything else? Maybe a pastry?')">▶</button></div>
+                  Great choice! Large Caramel Latte ✅ Anything else? Maybe a pastry?
+                </div>
+                <div class="message user">
+                  <div class="sender">我 <button class="msg-play-btn" onclick="playMsg(this, 'No thanks, just the latte. For here please.')">▶</button></div>
+                  No thanks, just the latte. <strong>For here, please.</strong>
+                </div>
+                <div class="message bot">
+                  <div class="sender">Barista <button class="msg-play-btn" onclick="playMsg(this, 'Got it! That will be 6 dollars and 50 cents. Cash or card?')">▶</button></div>
+                  Got it! That'll be $6.50. Cash or card? 💳
+                </div>
+                <div class="message user">
+                  <div class="sender">我 <button class="msg-play-btn" onclick="playMsg(this, 'Card please.')">▶</button></div>
+                  <strong>Card, please.</strong>
+                </div>
+                <div class="message bot">
+                  <div class="sender">Barista <button class="msg-play-btn" onclick="playMsg(this, 'Perfect! Your drink will be ready at the counter in about 3 minutes. Enjoy!')">▶</button></div>
+                  Perfect! Your drink will be ready at the counter in about 3 minutes. Enjoy! 🌟
+                </div>
+              </div>
+              <div class="voice-input-bar">
+                <button class="mic-btn" onclick="toggleMic()">🎤</button>
+                <span class="mic-hint">模仿顾客的角色来点餐...</span>
+              </div>
+            </div>
+
+            <div class="tips-panel">
+              <h3>📝 本场景要点 Summary</h3>
+              <div class="tip-item">
+                <div class="tip-num">⭐</div>
+                <div class="tip-content">
+                  <h4>"What do you recommend?"</h4>
+                  <p>不知道点什么时用这句，服务员会给你推荐</p>
+                </div>
+              </div>
+              <div class="tip-item">
+                <div class="tip-num">⭐⭐</div>
+                <div class="tip-content">
+                  <h4>"I'll have..." vs "I want..."</h4>
+                  <p>"I'll have" 更礼貌自然；"I want" 听起来有点生硬</p>
+                </div>
+              </div>
+              <div class="tip-item">
+                <div class="tip-num">⭐</div>
+                <div class="tip-content">
+                  <h4>"For here / To go"</h4>
+                  <p>在美国咖啡店必用的两个短语：在这吃 vs 打包带走</p>
+                </div>
+              </div>
+              <div class="tip-item">
+                <div class="tip-num">💡</div>
+                <div class="tip-content">
+                  <h4>小费文化 Tip</h4>
+                  <p>美国咖啡店通常在柜台放小费罐，$1-2 即可</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== 场景3: 购物退换 ====== -->
+        <div id="practice-scene3" class="practice-scene-panel">
+          <div class="practice-demo">
+            <div class="conversation-demo">
+              <div class="chat-header">
+                <div class="chat-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">👗</div>
+                <div>
+                  <div class="chat-name">Store Clerk (店员) · Shopping & Returns</div>
+                  <div class="practice-status" style="font-size:11px;color:#4ADE80;">点击🎤开始角色扮演</div>
+                </div>
+                <div class="chat-status"></div>
+              </div>
+              <div class="chat-body">
+                <div class="message bot">
+                  <div class="sender">Clerk <button class="msg-play-btn" onclick="playMsg(this, 'Hi! Let me know if you need any help finding anything!')">▶</button></div>
+                  Hi! Let me know if you need any help finding anything! 👋
+                </div>
+                <div class="message user">
+                  <div class="sender">我 <button class="msg-play-btn" onclick="playMsg(this, 'Hi, actually I would like to return this shirt. I bought it yesterday.')">▶</button></div>
+                  Hi, actually <strong>I'd like to return this shirt</strong>. I bought it yesterday.
+                </div>
+                <div class="message bot">
+                  <div class="sender">Clerk <button class="msg-play-btn" onclick="playMsg(this, 'Of course! No problem at all. May I ask what is wrong with it? Is it the size?')">▶</button></div>
+                  Of course! No problem at all. May I ask what's wrong with it? Is it the size?
+                </div>
+                <div class="message user">
+                  <div class="sender">我 <button class="msg-play-btn" onclick="playMsg(this, 'Yeah, it does not fit me well. Do you have this in a medium?')">▶</button></div>
+                  Yeah, <strong>it doesn't fit me well.</strong> Do you have this in a medium?
+                </div>
+                <div class="message bot">
+                  <div class="sender">Clerk <button class="msg-play-btn" onclick="playMsg(this, 'Let me check... Yes, we do have it in medium! Do you want to exchange it or get a refund?')">▶</button></div>
+                  Let me check... Yes, we do have it in medium! <strong>Do you want to exchange it</strong> or get a refund?
+                </div>
+                <div class="message user">
+                  <div class="sender">我 <button class="msg-play-btn" onclick="playMsg(this, 'I think I will exchange it for the medium. That would be great!')">▶</button></div>
+                  I think I'll exchange it for the medium. <strong>That would be great!</strong>
+                </div>
+                <div class="message bot">
+                  <div class="sender">Clerk <button class="msg-play-btn" onclick="playMsg(this, 'Awesome! I can do that right now for you. Here is your receipt. Is there anything else I can help with?')">▶</button></div>
+                  Awesome! I can do that right now for you. Here's your receipt. Is there anything else I can help with?
+                </div>
+                <div class="message user">
+                  <div class="sender">我 <button class="msg-play-btn" onclick="playMsg(this, 'No, that is all. Thank you so much for your help!')">▶</button></div>
+                  No, that's all. <strong>Thank you so much for your help!</strong>
+                </div>
+                <div class="message bot">
+                  <div class="sender">Clerk <button class="msg-play-btn" onclick="playMsg(this, 'You are welcome! Have a wonderful day!')">▶</button></div>
+                  You're welcome! Have a wonderful day! 😊
+                </div>
+              </div>
+              <div class="voice-input-bar">
+                <button class="mic-btn" onclick="toggleMic()">🎤</button>
+                <span class="mic-hint">扮演顾客练习退货和换码...</span>
+              </div>
+            </div>
+
+            <div class="tips-panel">
+              <h3>📝 本场景要点 Summary</h3>
+              <div class="tip-item">
+                <div class="tip-num">🔄</div>
+                <div class="tip-content">
+                  <h4>Exchange vs Refund</h4>
+                  <p>Exchange = 换货；Refund = 退款。换货更简单快捷</p>
+                </div>
+              </div>
+              <div class="tip-item">
+                <div class="tip-num">⭐⭐</div>
+                <div class="tip-content">
+                  <h4>"It doesn't fit well"</h4>
+                  <p>比说 "It's too small/big" 更委婉、更地道</p>
+                </div>
+              </div>
+              <div class="tip-item">
+                <div class="tip-num">💬</div>
+                <div class="tip-content">
+                  <h4>"I'd like to..." 句式</h4>
+                  <p>I'd like to return... / I'd like to try on... 礼貌表达需求</p>
+                </div>
+              </div>
+              <div class="tip-item">
+                <div class="tip-num">🇺🇸</div>
+                <div class="tip-content">
+                  <h4>美国退货文化</h4>
+                  <p>大多数商店30天内凭小票可无理由退货，很方便</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== 场景4: 出行问路 ====== -->
+        <div id="practice-scene4" class="practice-scene-panel">
+          <div class="practice-demo">
+            <div class="conversation-demo">
+              <div class="chat-header">
+                <div class="chat-avatar" style="background:linear-gradient(135deg,#11998e,#38ef7d)">🗽</div>
+                <div>
+                  <div class="chat-name">Local (本地人) · Asking Directions</div>
+                  <div class="practice-status" style="font-size:11px;color:#4ADE80;">点击🎤开始角色扮演</div>
+                </div>
+                <div class="chat-status"></div>
+              </div>
+              <div class="chat-body">
+                <div class="message user">
+                  <div class="sender">我 <button class="msg-play-btn" onclick="playMsg(this, 'Excuse me! I think I am lost. Could you help me find the subway station?')">▶</button></div>
+                  Excuse me! <strong>I think I'm lost.</strong> Could you help me find the subway station? 🚇
+                </div>
+                <div class="message bot">
+                  <div class="sender">Local <button class="msg-play-btn" onclick="playMsg(this, 'Oh sure! No problem. You are actually pretty close! Are you looking for the blue line or the red line?')">▶</button></div>
+                  Oh sure! No problem. You're actually pretty close! Are you looking for the blue line or the red line?
+                </div>
+                <div class="message user">
+                  <div class="sender">我 <button class="msg-play-btn" onclick="playMsg(this, 'The blue line please. Is it within walking distance?')">▶</button></div>
+                  The blue line, please. <strong>Is it within walking distance?</strong>
+                </div>
+                <div class="message bot">
+                  <div class="sender">Local <button class="msg-play-btn" onclick="playMsg(this, 'Yeah, it is about a 5-minute walk from here. Super easy!')">▶</button></div>
+                  Yeah, it's about a 5-minute walk from here. Super easy! 👍
+                </div>
+                <div class="message user">
+                  <div class="sender">我 <button class="msg-play-btn" onclick="playMsg(this, 'That is great! Which way should I go?')">▶</button></div>
+                  That's great! <strong>Which way should I go?</strong>
+                </div>
+                <div class="message bot">
+                  <div class="sender">Local <button class="msg-play-btn" onclick="playMsg(this, 'Go straight down this street, then turn left at the traffic light. You will see the entrance on your right side. Can not miss it!')">▶</button></div>
+                  Go straight down this street, then turn left at the traffic light. You'll see the entrance on your right side. Can't miss it!
+                </div>
+                <div class="message user">
+                  <div class="sender">我 <button class="msg-play-btn" onclick="playMsg(this, 'OK, straight down, left at the light, entrance on the right. Got it, thank you so much!')">▶</button></div>
+                  OK, straight down, left at the light, entrance on the right. <strong>Got it, thank you so much!</strong>
+                </div>
+                <div class="message bot">
+                  <div class="sender">Local <button class="msg-play-btn" onclick="playMsg(this, 'You are welcome! Good luck, and enjoy the city!')">▶</button></div>
+                  You're welcome! Good luck, and enjoy the city! 🌆
+                </div>
+              </div>
+              <div class="voice-input-bar">
+                <button class="mic-btn" onclick="toggleMic()">🎤</button>
+                <span class="mic-hint">扮演游客练习问路...</span>
+              </div>
+            </div>
+
+            <div class="tips-panel">
+              <h3>📝 本场景要点 Summary</h3>
+              <div class="tip-item">
+                <div class="tip-num">📍</div>
+                <div class="tip-content">
+                  <h4>"Excuse me!" 开头</h4>
+                  <p>问路前先说 Excuse me 引起注意，这是基本礼貌</p>
+                </div>
+              </div>
+              <div class="tip-item">
+                <div class="tip-num">🦶</div>
+                <div class="tip-content">
+                  <h4>"Within walking distance?"</h4>
+                  <p>超实用短语：走路能到吗？美国城市里经常用到</p>
+                </div>
+              </div>
+              <div class="tip-item">
+                <div class="tip-num">➡️</div>
+                <div class="tip-content">
+                  <h4>方向词汇速记</h4>
+                  <p>Straight 直走 / Turn left/right 左右转 / At the light 红绿灯路口 / On your right 在你右边</p>
+                </div>
+              </div>
+              <div class="tip-item">
+                <div class="tip-num">✅</div>
+                <div class="tip-content">
+                  <h4>"Got it!" 确认理解</h4>
+                  <p>听懂方向后用 "Got it!" 或 "I got it" 确认，表示你明白了</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end practice-scenes-container -->
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <section class="footer-cta">
+    <h2>准备好开启你的<br>西海岸口语之旅了吗？🌴</h2>
+    <p>免费开始学习，每天 10 分钟，30天后你会惊讶于自己的改变</p>
+    <a href="#" class="btn btn-primary">🔥 免费加入 · Start Free</a>
+    <div class="footer-stats">
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">地道俚语</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1000+</div>
+        <div class="stat-label">日常口语表达</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">50K+</div>
+        <div class="stat-label">活跃学习者</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">满意度</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">每日免费更新</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ========== 平滑滚动到指定板块 ==========
+    function scrollToSection(sectionId, clickedLink) {
+      var target = document.getElementById(sectionId);
+      if (!target) return;
+
+      // 更新导航高亮
+      document.querySelectorAll('.nav-links a').forEach(function(link) {
+        link.classList.remove('active');
+      });
+      if (clickedLink) {
+        clickedLink.classList.add('active');
+      }
+
+      // 平滑滚动（考虑导航栏高度偏移）
+      var navHeight = document.querySelector('.navbar').offsetHeight;
+      var targetPosition = target.offsetTop - navHeight - 20;
+      window.scrollTo({
+        top: targetPosition,
+        behavior: 'smooth'
+      });
+
+      // 手机端自动关闭菜单
+      var navLinks = document.querySelector('.nav-links');
+      if (navLinks && window.innerWidth <= 768) {
+        navLinks.classList.remove('show');
+      }
+    }
+
+    // ========== 滚动时自动高亮当前板块的导航项 ==========
+    window.addEventListener('scroll', function() {
+      var sections = ['section-hero', 'section-features', 'section-slang', 'section-spoken', 'section-practice'];
+      var navHeight = document.querySelector('.navbar') ? document.querySelector('.navbar').offsetHeight : 70;
+      var scrollPos = window.scrollY + navHeight + 50;
+
+      sections.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (el.offsetTop <= scrollPos && el.offsetTop + el.offsetHeight > scrollPos) {
+          document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + id || link.getAttribute('onclick') && link.getAttribute('onclick').indexOf(id) !== -1) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    });
+
+    // ============================================================
+    //  🔄 WESTCOASTENGLISH - DAILY CONTENT ROTATION ENGINE v1.0
+    //  ============================================================
+    //  核心原理：用「日期」作为种子，每天自动从内容池中选取对应的内容
+    //  用户打开页面 → JS 计算今天是第几天 → 从池子里取出对应内容 → 渲染
+    //  到了 00:00 → 日期变化 → 自动切换到下一天的内容
+    //  真实产品中，这部分逻辑由后端（Node.js/Python）+ 定时任务（Cron）完成
+    // ============================================================
+
+    // ========== 内容池 ==========
+    // 实际产品中这些数据存在数据库（MongoDB / PostgreSQL）
+    // 这里用 JS 对象数组模拟，按 dayIndex 映射（0-364）
+
+    var SLANG_POOL = [
+      { emoji: '😎', word: 'Chill', phonetic: '/tʃɪl/', meaning: '放松、冷静、别紧张。在西海岸，这个词几乎万能——可以表示"好的"、"没问题"、"很酷"。', example: '"Hey man, just chill. We got this!" （兄弟，放轻松！我们能搞定的！）' },
+      { emoji: '🔥', word: 'Lit', phonetic: '/lɪt/', meaning: '超级棒、太燃了、炸裂。形容某件事或某个地方特别精彩。', example: '"The party last night was lit!" （昨晚的派对太嗨了！）' },
+      { emoji: '💯', word: 'Bet', phonetic: '/bɛt/', meaning: '好的、没问题、一言为定。相当于 "You bet" 的缩写版。', example: '"Bet, I\'ll be there at 8." （好的，我8点到场。）' },
+      { emoji: '😤', word: 'Salty', phonetic: '/\'sɔlti/', meaning: '因为小事而生气、吃醋或不满。形容一个人"酸了"。', example: '"Why you so salty about it?" （你干嘛为这事这么酸？）' },
+      { emoji: '✨', word: 'Goat', phonetic: '/goʊt/', meaning: 'Greatest of All Time，史上最强。用来夸某人或某事太牛了。', example: '"LeBron is the GOAT, no debate." （勒布朗是史上最强，没得争。）' },
+      { emoji: '🙅', word: 'No cap', phonetic: '/noʊ kæp/', meaning: '不开玩笑、真的、说实话。"Cap" 意思是说谎。', example: '"That was the best burger ever, no cap." （那真的是最好吃的汉堡，不开玩笑。）' },
+      { emoji: '☀️', word: 'Vibe', phonetic: '/vaɪb/', meaning: '氛围、感觉。"Good vibe" 就是氛围很好、让人舒服的意思。', example: '"This place has such good vibes." （这地方氛围超好。）' },
+      { emoji: '😎', word: 'Dope', phonetic: '/doʊp/', meaning: '很酷、很棒、厉害。和 Lit 类似但更偏向形容人或事物本身。', example: '"That jacket is dope!" （那件夹克太帅了！）' },
+      { emoji: '🤑', word: 'Boujee', phonetic: '/\'buʒi/', meaning: '爱显摆有钱、追求奢华生活的人。来自 bourgeoisie。', example: '"She\'s so boujee, only shops at Gucci." （她太土豪了，只买Gucci。）' },
+      { emoji: '🤙', word: 'Shade', phonetic: '/ʃeɪd/', meaning: '暗讽、阴阳怪气、不直接说出来的不满或嘲笑。', example: '"She threw so much shade at him." （她对他疯狂阴阳怪气。）' },
+      { emoji: '💫', word: 'Flex', phonetic: '/flɛks/', meaning: '炫耀、秀。通常指展示自己的财富、身材或成就。', example: '"Stop flexing your new car!" （别再秀你的新车了！）' },
+      { emoji: '🎯', word: 'Tea', phonetic: '/tiː/', meaning: '八卦、瓜。"Spill the tea" = 说出来听听/爆个料。', example: '"Omg spill the tea! What happened?" （天哪快说！发生啥了？）' },
+      { emoji: '🌊', wave: 'Wavey', phonetic: '/\'weɪvi/', meaning: '西海岸特有词——很酷、很有范儿、状态很好。源自加州冲浪文化。', example: '"That new song is so wavey." （那首新歌太有范儿了。）' },
+      { emoji: '🔑', word: 'Key', phonetic: '/kiː/', meaning: '关键、重要的东西。"That\'s key" = 那是重点。', example: '"Being on time is key for this job." （准时对这份工作很重要。）' },
+      { emoji: '💪', word: 'Slay', phonetic: '/sleɪ/', meaning: '做得超好、全场最佳、完美驾驭某件事。', example: '"You absolutely slayed that presentation!" （你的演示简直绝了！）' }
+    ];
+
+    var SPOKEN_POOL = [
+      { category: '问候', phrases: [
+        { en: 'How\'s it going?', cn: '最近怎么样？', tip: '比 How are you 更地道' },
+        { en: 'What\'s up?', cn: '干嘛呢？', tip: '年轻人最常用' },
+        { en: 'Long time no see!', cn: '好久不见！', tip: '' },
+        { en: 'Can\'t complain.', cn: '挺好的没啥可抱怨的', tip: '超地道回答' }
+      ]},
+      { category: '购物点餐', phrases: [
+        { en: 'What do you recommend?', cn: '有什么推荐的？', tip: '' },
+        { en: 'I\'ll have the..., please.', cn: '我要这个……谢谢', tip: '标准点餐句式' },
+        { en: 'Can I get that to go?', cn: '可以打包带走吗？', tip: '必背' },
+        { en: 'For here, please.', cn: '在这吃', tip: '' }
+      ]},
+      { category: '表达感受', phrases: [
+        { en: 'That makes my day!', cn: '让我今天超开心', tip: '暖心必备' },
+        { en: 'I\'m having a rough day.', cn: '我今天过得很不顺', tip: '高频' },
+        { en: 'Hang in there!', cn: '坚持住！别放弃', tip: '温暖鼓励' },
+        { en: 'Everything will work out fine.', cn: '一切都会好起来的', tip: '' }
+      ]},
+      { category: '社交聊天', phrases: [
+        { en: 'Guess what?', cn: '猜猜看？告诉你个事', tip: '引起注意' },
+        { en: 'No way! Are you serious?', cn: '不会吧！真的假的？！', tip: '反应神技' },
+        { en: 'Do you want to grab a bite?', cn: '要不要一起去吃点东西？', tip: '超级实用' },
+        { en: 'Rain check?', cn: '改天行吗？', tip: '美式经典' }
+      ]},
+      { category: '出行问路', phrases: [
+        { en: 'Is it within walking distance?', cn: '走路能到吗？', tip: '旅行必备' },
+        { en: 'Where can I catch an Uber?', cn: '哪里可以叫Uber？', tip: '' },
+        { en: 'I think I\'m lost.', cn: '我想我迷路了', tip: '' },
+        { en: 'Which way is downtown?', cn: '往哪边是市中心？', tip: '' }
+      ]},
+      { category: '电话沟通', phrases: [
+        { en: 'This is [name] speaking.', cn: '我是[名字]', tip: '接电话标准开场' },
+        { en: 'May I ask who\'s calling?', cn: '请问您是哪位？', tip: '' },
+        { en: 'Can I take a message?', cn: '需要我传话吗？', tip: '' },
+        { en: 'I\'ll get back to you.', cn: '我会再联系你', tip: '常用结尾' }
+      ]},
+      { category: '工作场合', phrases: [
+        { en: 'Let\'s touch base later.', cn: '我们稍后再碰一下', tip: '职场高频' },
+        { en: 'I\'ll loop you in.', cn: '我会抄送你/通知你', tip: '' },
+        { en: 'Let\'s circle back.', cn: '我们回头再讨论这个', tip: '' },
+        { en: 'Keep me in the loop.', cn: '有进展随时告诉我', tip: '' }
+      ]},
+      { category: '紧急情况', phrases: [
+        { en: 'I need help!', cn: '我需要帮助！', tip: '' },
+        { en: 'Call an ambulance!', cn: '快叫救护车！', tip: '关键时刻' },
+        { en: 'Where is the nearest hospital?', cn: '最近的医院在哪里？', tip: '' },
+        { en: 'I lost my wallet/passport.', cn: '我的钱包/护照丢了', tip: '' }
+      ]}
+    ];
+
+    // 每周主题计划
+    var WEEKLY_THEME = {
+      0: { name: '周日 · 轻松回顾日', icon: '🧘', topic: '本周复习 & 周末挑战' },
+      1: { name: '周一 · 俚语日', icon: '🔥', topic: '新俚语 + 场景应用' },
+      2: { name: '周二 · 口语基础日', icon: '💬', topic: '日常对话核心句型' },
+      3: { name: '周三 · 场景演练日', icon: '🎭', topic: '模拟真实对话场景' },
+      4: { name: '周四 · 听力强化日', icon: '🎧', topic: '美剧/播客片段精听' },
+      5: { name: '周五 · 文化拓展日', icon: '🎬', topic: '电影台词 + 西海岸文化' },
+      6: { name: '周六 · 自由练习日', icon: '🎉', topic: 'AI 开放对话 & Fun Challenge' }
+    };
+
+    // ========== 引擎核心函数 ==========
+
+    function getDayOfYear(date) {
+      var start = new Date(date.getFullYear(), 0, 0);
+      var diff = date - start;
+      var oneDay = 1000 * 60 * 60 * 24;
+      return Math.floor(diff / oneDay);
+    }
+
+    function getSlangForDay(dayIndex) {
+      return SLANG_POOL[dayIndex % SLANG_POOL.length];
+    }
+
+    function getSpokenForDay(dayIndex) {
+      return SPOKEN_POOL[dayIndex % SPOKEN_POOL.length];
+    }
+
+    function getTimeUntilMidnight() {
+      var now = new Date();
+      var tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      var diff = tomorrow - now;
+      var hours = Math.floor(diff / (1000 * 60 * 60));
+      var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      var seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      return {
+        h: String(hours).padStart(2, '0'),
+        m: String(minutes).padStart(2, '0'),
+        s: String(seconds).padStart(2, '0'),
+        total: diff
+      };
+    }
+
+    // ========== 渲染函数 ==========
+
+    function renderTodayContent() {
+      var today = new Date();
+      var dayIndex = getDayOfYear(today);
+
+      // 显示第几天
+      document.getElementById('dayOfYear').textContent = dayIndex;
+
+      // 获取今日内容
+      var todaySlang = getSlangForDay(dayIndex);
+      var tomorrowSlang = getSlangForDay(dayIndex + 1);
+      var todaySpoken = getSpokenForDay(dayIndex);
+
+      // 暴露全局变量给 PWA 通知系统使用
+      window.todaySlangData = todaySlang;
+      window.todaySlangWord = todaySlang.word;
+
+      // 更新 Hero 卡片中的今日俚语
+      if (document.querySelector('.slang-emoji')) {
+        document.querySelector('.slang-emoji').textContent = todaySlang.emoji;
+        document.querySelector('.slang-english').textContent = '"' + todaySlang.word + '"';
+        document.querySelector('.slang-pronunciation').textContent = todaySlang.phonetic;
+        document.querySelector('.slang-meaning').textContent = todaySlang.meaning;
+        document.querySelector('.example-text').innerHTML = todaySlang.example.replace(/"(.*?)"/g, '<strong>$1</strong>');
+      }
+
+      // 明日预告 - Hero 卡片内
+      var heroTomorrowEl = document.getElementById('heroTomorrowWord');
+      if (heroTomorrowEl) {
+        heroTomorrowEl.textContent = '"' + tomorrowSlang.word + '" — ' + tomorrowSlang.word.split(' ')[0];
+      }
+
+      // 明日预告 - 顶部栏
+      var nextPreviewEl = document.getElementById('nextDayPreview');
+      if (nextPreviewEl) {
+        nextPreviewEl.textContent = '"' + tomorrowSlang.word + '" (' + WEEKLY_THEME[(today.getDay() + 1) % 7].topic.split('+')[0].trim() + ')';
+      }
+
+      console.log('🌴 WestCoastEnglish Daily Engine:');
+      console.log('   📅 Day #' + dayIndex + ' of 365');
+      console.log('   🔥 Today\'s Slang:', todaySlang.word);
+      console.log('   💬 Today\'s Spoken Category:', todaySpoken.category);
+      console.log('   🌙 Tomorrow:', tomorrowSlang.word);
+    }
+
+    function renderWeeklySchedule() {
+      var grid = document.getElementById('scheduleGrid');
+      if (!grid) return;
+
+      var today = new Date();
+      var todayDayOfWeek = today.getDay();
+      var html = '';
+
+      for (var d = 0; d < 7; d++) {
+        var theme = WEEKLY_THEME[d];
+        var classes = 'schedule-day';
+        if (d === todayDayOfWeek) classes += ' today';
+        else if (d < todayDayOfWeek) classes += ' passed';
+
+        html += '<div class="' + classes + '">' +
+          '<div class="schedule-day-name">' + theme.name.split(' ')[0] + '</div>' +
+          '<div class="schedule-day-topic">' + theme.topic + '</div>' +
+          '<div class="schedule-day-icon">' + theme.icon + '</div>' +
+          '</div>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function startCountdown() {
+      function tick() {
+        var t = getTimeUntilMidnight();
+        var el = document.getElementById('countdownTimer');
+        if (el) el.textContent = t.h + ':' + t.m + ':' + t.s;
+      }
+      tick();
+      setInterval(tick, 1000); // 每秒更新
+
+      // 到了午夜自动刷新内容（模拟效果）
+      // 真实产品中不需要前端刷新——用户访问时后端已经返回新内容
+    }
+
+    // ========== 初始化 ==========
+    window.addEventListener('DOMContentLoaded', function() {
+      renderTodayContent();
+      renderWeeklySchedule();
+      startCountdown();
+
+      console.log('%c🌴 WestCoastEnglish Daily Rotation Engine Loaded!', 'font-size:16px;font-weight:bold;color:#FF6B35');
+      console.log('%c⚡ Content rotates automatically based on date (day-of-year index)', 'color:#888');
+    });
+
+    // Set today's date display
+    const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+    document.addEventListener('DOMContentLoaded', function() {
+      var el = document.getElementById('todayDate');
+      if (el) el.textContent = new Date().toLocaleDateString('zh-CN', options);
+    });
+
+    // Practice scene switcher
+    function switchPractice(btn, sceneId) {
+      // Update active tab
+      document.querySelectorAll('.practice-tab').forEach(tab => tab.classList.remove('active'));
+      btn.classList.add('active');
+      // Show/hide scenes
+      document.querySelectorAll('.practice-scene-panel').forEach(panel => panel.classList.remove('active'));
+      var targetPanel = document.getElementById('practice-' + sceneId);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
+      }
+    }
+
+    // Show tomorrow's preview popup
+    function showTomorrowPreview() {
+      var today = new Date();
+      var dayIndex = getDayOfYear(today);
+      var tomorrowSlang = getSlangForDay(dayIndex + 1);
+      var tomorrowTheme = WEEKLY_THEME[(today.getDay() + 1) % 7];
+
+      alert(
+        '🌙 明日预告 Tomorrow\'s Preview\n\n' +
+        '📅 ' + tomorrowTheme.name + '\n' +
+        '📌 主题: ' + tomorrowTheme.topic + '\n\n' +
+        '🔥 明日俚语: "' + tomorrowSlang.word + '" ' + tomorrowSlang.emoji + '\n' +
+        tomorrowSlang.phonetic + '\n\n' +
+        tomorrowSlang.meaning.substring(0, 60) + '...\n\n' +
+        '⏰ 00:00 自动解锁，明天见！'
+      );
+    }
+
+    // Scene switcher for spoken section
+    function switchScene(btn, sceneName) {
+      // Update active tab
+      document.querySelectorAll('.scene-tab').forEach(tab => tab.classList.remove('active'));
+      btn.classList.add('active');
+      // Show/hide scenes
+      document.querySelectorAll('.spoken-grid').forEach(grid => grid.style.display = 'none');
+      var targetGrid = document.getElementById('scene-' + sceneName);
+      if (targetGrid) {
+        targetGrid.style.display = 'grid';
+        targetGrid.style.opacity = '0';
+        targetGrid.style.transform = 'translateY(15px)';
+        setTimeout(function() {
+          targetGrid.style.transition = 'all 0.4s ease';
+          targetGrid.style.opacity = '1';
+          targetGrid.style.transform = 'translateY(0)';
+        }, 30);
+      }
+    }
+
+    // Speak phrase using TTS
+    function speak(text) {
+      if ('speechSynthesis' in window) {
+        speechSynthesis.cancel();
+        var utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.85;
+        speechSynthesis.speak(utterance);
+      }
+      // Visual feedback
+      var btn = event.target.closest('.phrase-play');
+      btn.innerHTML = '🔊';
+      btn.style.background = 'var(--ocean-blue)';
+      btn.style.color = 'white';
+      setTimeout(function() {
+        btn.innerHTML = '▶';
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 2500);
+    }
+
+    // ========== TTS 发音引擎（全站统一） ==========
+    var currentUtterance = null;
+
+    function speakText(text, btnEl) {
+      if (!('speechSynthesis' in window)) {
+        alert('您的浏览器不支持语音播放，请使用 Chrome 或 Edge 浏览器');
+        return;
+      }
+      // 停止当前正在播放的
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.85;  // 稍慢一点，适合学习
+      u.pitch = 1.0;
+      u.volume = 1.0;
+      if (btnEl) {
+        btnEl.classList.add('playing');
+        u.onend = function() { btnEl.classList.remove('playing'); };
+        u.onerror = function() { btnEl.classList.remove('playing'); };
+      }
+      speechSynthesis.speak(u);
+      return u;
+    }
+
+    // 热词卡片 - 播放俚语发音
+    function speakSlang(word, pronunciation) {
+      speakText(word, event.target.closest('.slang-play-btn'));
+    }
+
+    // 热词卡片 - 播放例句
+    function speakSentence(sentence) {
+      speakText(sentence);
+    }
+
+    // 实战对话 - 逐句播放
+    function playMsg(btn, text) {
+      // 提取纯英文文本（去掉 HTML 标签和中文）
+      var cleanText = text.replace(/<[^>]+>/g, '').replace(/[\u4e00-\u9fa5]/g, '');
+      if (cleanText.length < 2) cleanText = text.replace(/<[^>]+>/g, '');  // 如果去掉中文太短就用原文
+      speakText(cleanText, btn);
+    }
+
+    // Hero 区域的播放按钮兼容
+    function playAudio(word) {
+      speakText(word);
+    }
+
+    // Show more examples
+    function showMore() {
+      alert('📖 更多例句：\n\n1. "The party was so lit last night!"\n   （昨晚的派对太嗨了！）\n\n2. "I\'m just gonna chill at home."\n  （我打算在家放松一下。）\n\n3. "She\'s super chill to hang out with."\n  （跟她一起玩特别轻松自在。）');
+    }
+
+    // ========== 麦克风 / AI 口语陪练功能 ==========
+    var isRecording = false;
+    var practiceScore = 0;
+    var practiceRounds = 0;
+
+    function toggleMic() {
+      var micBtns = document.querySelectorAll('.mic-btn');
+      micBtns.forEach(function(btn) {
+        if (isRecording) {
+          // 停止录音
+          isRecording = false;
+          btn.innerHTML = '🎤';
+          btn.style.background = '';
+          showAIResponse();
+        } else {
+          // 开始录音
+          isRecording = true;
+          btn.innerHTML = '🔴';
+          btn.style.background = '#FF4444';
+          btn.style.animation = 'pulse-glow 1s ease-in-out infinite';
+
+          // 如果浏览器支持语音识别，启动它
+          if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            startSpeechRecognition(btn);
+          } else {
+            // 不支持时模拟3秒后自动"停止"
+            setTimeout(function() {
+              if (isRecording) toggleMic();
+            }, 3000);
+          }
+        }
+      });
+    }
+
+    function startSpeechRecognition(micBtn) {
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return;
+      var recognizer = new SR();
+      recognizer.lang = 'en-US';
+      recognizer.continuous = false;
+      recognizer.interimResults = false;
+
+      recognizer.onresult = function(event) {
+        var transcript = event.results[0][0].transcript;
+        addUserMessage(transcript);
+        // 自动停止录音并显示AI回复
+        setTimeout(function() { toggleMic(); }, 500);
+      };
+
+      recognizer.onerror = function() {
+        toggleMic();  // 出错也停止
+      };
+
+      recognizer.start();
+
+      // 5秒超时
+      setTimeout(function() {
+        try { recognizer.stop(); } catch(e) {}
+        if (isRecording) toggleMic();
+      }, 5000);
+    }
+
+    function addUserMessage(text) {
+      var activePanel = document.querySelector('.practice-scene-panel.active');
+      if (!activePanel) return;
+      var chatBody = activePanel.querySelector('.chat-body');
+      if (!chatBody) return;
+
+      var msgDiv = document.createElement('div');
+      msgDiv.className = 'message user';
+      msgDiv.innerHTML = '<div class="sender">我 <button class="msg-play-btn" onclick="playMsg(this,\'' + text + '\')">▶</button></div>' + escapeHtml(text);
+      chatBody.appendChild(msgDiv);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      practiceRounds++;
+    }
+
+    function showAIResponse() {
+      var responses = [
+        { text: "Nice try! 🎯 你的发音越来越自然了。建议注意连读——把相邻的单词连在一起说会更地道。", type: "good" },
+        { text: "Good job! 👍 这句话表达很清楚！小提示：可以试试用更放松的语调，加州人说话比较慵懒随意~", type: "good" },
+        { text: "Almost there! ✨ 语法没问题！试着加重一下关键词的重音，听起来会更有自信。", type: "tips" },
+        { text: "Great! 🔥 你的进步很明显！记住：口语不追求完美，追求的是让对方听懂你的意思。", type: "good" },
+        { text: "Not bad! 💡 下次试试用不同的表达方式。比如把 'very good' 换成 'super chill' 或 'totally awesome'！", type: "tips" },
+        { text: "You're killing it! 😎 继续保持这个状态，你已经很像一个地道的西海岸说话者了！", type: "perfect" },
+        { text: "Solid effort! 👊 有一个小建议：多听多模仿美剧里的对话节奏，你的流利度会再上一个台阶。", type: "tips" },
+        { text: "Awesome work! ⭐ 我注意到你用了刚学的表达，这很棒！学以致用才是最快的学习方式。", type: "good" },
+      ];
+
+      var r = responses[Math.floor(Math.random() * responses.length)];
+      practiceScore += (r.type === 'perfect' ? 20 : r.type === 'good' ? 15 : 10);
+
+      var activePanel = document.querySelector('.practice-scene-panel.active');
+      if (!activePanel) return;
+      var chatBody = activePanel.querySelector('.chat-body');
+      if (!chatBody) return;
+
+      var msgDiv = document.createElement('div');
+      msgDiv.className = 'message bot';
+      var senderName = activePanel.querySelector('.chat-name') ? activePanel.querySelector('.chat-name').textContent.split('·')[0].trim() : 'Buddy';
+      msgDiv.innerHTML = '<div class="sender">' + senderName + ' <button class="msg-play-btn" onclick="playMsg(this,\'' + r.text.replace(/[<>\"']/g, '') + '\')">▶</button></div>' + r.text;
+      chatBody.appendChild(msgDiv);
+      chatBody.scrollTop = chatBody.scrollHeight;
+
+      updatePracticeStatus();
+    }
+
+    function updatePracticeStatus() {
+      var statusEls = document.querySelectorAll('.practice-status');
+      statusEls.forEach(function(el) {
+        el.textContent = '已练习 ' + practiceRounds + ' 轮 · 得分 ' + practiceScore;
+      });
+
+      // 每5轮给一次总结
+      if (practiceRounds > 0 && practiceRounds % 5 === 0) {
+        showPracticeSummary();
+      }
+    }
+
+    function showPracticeSummary() {
+      var activePanel = document.querySelector('.practice-scene-panel.active');
+      if (!activePanel) return;
+      var chatBody = activePanel.querySelector('.chat-body');
+      if (!chatBody) return;
+
+      var summary = document.createElement('div');
+      summary.className = 'message bot';
+      summary.style.background = 'linear-gradient(135deg, #FFF7ED, #FEF3C7)';
+      summary.style.borderLeft = '4px solid #FF6B35';
+
+      var level = practiceScore >= 80 ? '🌟 西海岸达人' : practiceScore >= 50 ? '🔥 进步飞速' : '💪 继续加油';
+      summary.innerHTML = '<div class="sender">Buddy</div>' +
+        '<strong>📊 本轮练习小结</strong><br>' +
+        '完成 <strong>' + practiceRounds + '</strong> 轮对话 · 总分 <strong>' + practiceScore + '</strong><br>' +
+        '<span style="color:#FF6B35;font-weight:bold;">' + level + '</span><br><br>' +
+        '<small style="color:gray;">继续练习可以解锁更多话题场景哦~ 🚀</small>';
+
+      chatBody.appendChild(summary);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function escapeHtml(text) {
+      var div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // 初始化所有麦克风按钮
+    document.querySelectorAll('.mic-btn').forEach(function(btn) {
+      btn.style.cursor = 'pointer';
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        toggleMic();
+      });
+    });
+
+    console.log('🌴 Welcome to WestCoastEnglish!');
+    console.log('🔊 TTS Engine loaded | 🎙️ Speech Recognition ready | 🤖 AI Practice mode enabled');
+
+    // ========== PWA & 推送通知系统 ==========
+    initPWA();
+
+    // 注册 PWA Service Worker + 通知系统
+    function initPWA() {
+      // 1. 注册 Service Worker
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./service-worker.js')
+          .then(reg => {
+            console.log('[PWA] Service Worker registered ✅', reg.scope);
+
+            // 检查是否需要显示每日提醒
+            checkDailyReminder();
+          })
+          .catch(err => {
+            console.log('[PWA] SW registration failed:', err);
+          });
+      }
+
+      // 2. 检查是否已安装为 App
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+                        || window.navigator.standalone === true;
+      if (!isStandalone) {
+        // 延迟3秒后显示安装提示
+        setTimeout(showInstallPrompt, 3000);
+      }
+
+      // 3. 检查通知权限
+      checkNotificationPermission();
+    }
+
+    // ---------- 安装提示 ----------
+    let deferredPrompt = null;
+
+    function showInstallPrompt() {
+      // 如果已经关闭过提示或已安装，不再显示
+      if (localStorage.getItem('wce-install-dismissed')) return;
+      if (window.matchMedia('(display-mode: standalone)').matches) return;
+
+      var banner = document.getElementById('install-banner');
+      if (banner) banner.style.display = 'flex';
+    }
+
+    function dismissInstall() {
+      var banner = document.getElementById('install-banner');
+      if (banner) banner.style.display = 'none';
+      localStorage.setItem('wce-install-dismissed', '7d'); // 7天内不再提示
+    }
+
+    function installApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(choice => {
+          if (choice.outcome === 'accepted') {
+            console.log('[PWA] User installed the app');
+          }
+          dismissInstall();
+        });
+      } else {
+        // fallback: 显示手动安装指引
+        alert('📱 安装到手机桌面\n\n1. 点击浏览器菜单（右上角 ⋮ 或 ⋯）\n2. 选择「添加到主屏幕」或「安装应用」\n3. 确认后就能像 App 一样使用了！');
+        dismissInstall();
+      }
+    }
+
+    // 监听 beforeinstallprompt 事件
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    // ---------- 推送通知权限 ----------
+    function checkNotificationPermission() {
+      if (!('Notification' in window)) return;
+
+      var perm = Notification.permission;
+      updateNotificationUI(perm);
+
+      if (perm === 'default') {
+        // 延迟5秒后弹出权限请求
+        setTimeout(showNotificationRequest, 5000);
+      } else if (perm === 'granted') {
+        // 权限已有，检查今日是否已推送
+        checkTodayNotificationShown();
+      }
+    }
+
+    function showNotificationRequest() {
+      if (Notification.permission !== 'default') return;
+      if (localStorage.getItem('wce-notif-dismissed-today') === getTodayKey()) return;
+
+      var banner = document.getElementById('notif-banner');
+      if (banner) banner.style.display = 'flex';
+    }
+
+    function requestNotificationPermission() {
+      if (!('Notification' in window)) {
+        alert('您的浏览器不支持推送通知，请使用 Chrome 或 Edge 浏览器获得完整体验。');
+        return;
+      }
+
+      Notification.requestPermission().then(perm => {
+        updateNotificationUI(perm);
+        if (perm === 'granted') {
+          // 权限通过 → 立即发送测试通知
+          sendTestNotification();
+          // 同时注册每日提醒
+          registerDailyReminder();
+        }
+        hideNotificationBanner();
+      });
+    }
+
+    function dismissNotification() {
+      hideNotificationBanner();
+      localStorage.setItem('wce-notif-dismissed-today', getTodayKey());
+    }
+
+    function hideNotificationBanner() {
+      var banner = document.getElementById('notif-banner');
+      if (banner) banner.style.display = 'none';
+    }
+
+    function updateNotificationUI(permission) {
+      var statusEl = document.getElementById('notif-status');
+      if (!statusEl) return;
+
+      switch (permission) {
+        case 'granted':
+          statusEl.innerHTML = '<span style="color:#4ADE80">✅ 已开启推送</span>';
+          break;
+        case 'denied':
+          statusEl.innerHTML = '<span style="color:#FF4444">❌ 已阻止（请在浏览器设置中允许）</span>';
+          break;
+        default:
+          statusEl.innerHTML = '';
+      }
+    }
+
+    // ---------- 发送测试通知 ----------
+    function sendTestNotification() {
+      if (Notification.permission !== 'granted') return;
+
+      // 尝试通过 Service Worker 发送
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({
+          type: 'SHOW_DAILY_NOTIFICATION',
+          word: todaySlangWord || 'Chill',
+          slang: '🎉 推送功能已开启！每天早上7点你将收到今日学习内容提醒。'
+        });
+      } else {
+        // fallback: 直接用 Notification API
+        new Notification('🌴 WestCoastEnglish', {
+          body: '推送通知已启用！明天早上7点见~ 🌅',
+          icon: undefined,
+          tag: 'wce-test'
+        });
+      }
+    }
+
+    // ---------- 每日7:00 提醒系统 ----------
+    function registerDailyReminder() {
+      if (localStorage.getItem('wce-daily-reminder-registered')) return;
+
+      // 使用 Service Worker 的 Periodic Sync API（如果支持）
+      if ('serviceWorker' in navigator && 'periodicSync' in registration) {
+        // 需要网站被安装为 PWA 才能工作
+        navigator.serviceWorker.ready.then(reg => {
+          try {
+            reg.periodicSync.register('daily-reminder', {
+              minInterval: 24 * 60 * 60 * 1000  // 最少24小时
+            }).then(() => {
+              localStorage.setItem('wce-daily-reminder-registered', 'true');
+              console.log('[PWA] Daily reminder registered via Periodic Sync ✅');
+            });
+          } catch(e) {
+            console.log('[PWA] Periodic Sync not supported, using fallback');
+            setupReminderFallback();
+          }
+        });
+      } else {
+        setupReminderFallback();
+      }
+    }
+
+    function setupReminderFallback() {
+      // 备用方案：在页面打开时检查是否该推送
+      // 并尝试注册 Alarm API（如果支持）
+      checkAndShowDueReminder();
+    }
+
+    function checkDailyReminder() {
+      // 页面加载时检查是否到了推送时间
+      checkAndShowDueReminder();
+    }
+
+    function checkAndShowDueReminder() {
+      var now = new Date();
+      var hour = now.getHours();
+      var todayKey = getTodayKey();
+
+      // 如果今天还没看过，且当前时间 >= 7:00 且 <= 23:00
+      if (hour >= 7 && hour < 23) {
+        var lastSeen = localStorage.getItem('wce-notif-seen-' + todayKey);
+        if (!lastSeen && Notification.permission === 'granted') {
+          // 显示页面内提醒弹窗
+          showInPageReminder();
+        }
+      }
+    }
+
+    function showInPageReminder() {
+      var reminder = document.getElementById('daily-reminder-modal');
+      if (reminder) {
+        reminder.style.display = 'flex';
+        // 更新日期
+        var dateEl = document.getElementById('reminder-date');
+        if (dateEl) {
+          var d = new Date();
+          var days = ['周日','周一','周二','周三','周四','周五','周六'];
+          dateEl.textContent = d.getFullYear() + '年' + (d.getMonth()+1) + '月' + d.getDate() + '日 · ' + days[d.getDay()];
+        }
+        // 更新当日俚语信息
+        var wordEl = document.getElementById('reminder-word');
+        var meaningEl = document.getElementById('reminder-meaning');
+        if (window.todaySlangData) {
+          if (wordEl) wordEl.textContent = window.todaySlangData.word || 'Chill';
+          if (meaningEl) meaningEl.textContent = window.todaySlangData.meaning || '';
+        }
+      }
+    }
+
+    function closeDailyReminder(action) {
+      var reminder = document.getElementById('daily-reminder-modal');
+      if (reminder) reminder.style.display = 'none';
+
+      if (action === 'start') {
+        // 跳转到学习区域
+        scrollToSection('section-slang', null);
+      }
+
+      // 标记今天已看
+      localStorage.setItem('wce-notif-seen-' + getTodayKey(), new Date().toISOString());
+    }
+
+    function getTodayKey() {
+      var d = new Date();
+      return d.getFullYear() + '-' +
+             String(d.getMonth()+1).padStart(2,'0') + '-' +
+             String(d.getDate()).padStart(2,'0');
+    }
+
+    // 手动触发今日提醒（调试用）
+    window.triggerDailyReminder = function() {
+      showInPageReminder();
+    };
+
+    // 手动触发推送通知（调试用）
+    window.triggerPushNotif = function() {
+      sendTestNotification();
+    };
+  </script>
+
+  <!-- ====== PWA 安装提示横幅 ====== -->
+  <div id="install-banner" style="
+    display:none; position:fixed; bottom:0; left:0; right:0;
+    background:linear-gradient(135deg,#1A1A2E,#16213E); color:white;
+    padding:16px 20px; z-index:9999; flex-direction:row; align-items:center;
+    gap:12px; box-shadow:0 -4px 30px rgba(0,0,0,0.3); font-size:14px;
+    animation:slideUp .4s ease-out;
+  ">
+    <span style="font-size:28px;">🌴</span>
+    <div style="flex:1;">
+      <strong>安装西海岸口语到手机桌面</strong><br>
+      <span style="color:#aaa;font-size:12px;">像 App 一样使用，支持离线学习+每日推送</span>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button onclick="installApp()" style="
+        background:#FF6B35;color:white;border:none;padding:8px 18px;
+        border-radius:20px;font-weight:bold;cursor:pointer;font-size:13px;
+      ">立即安装</button>
+      <button onclick="dismissInstall()" style="
+        background:none;color:#888;border:none;padding:8px 12px;
+        cursor:pointer;font-size:16px;
+      ">✕</button>
+    </div>
+  </div>
+
+  <!-- ====== 推送通知权限请求横幅 ====== -->
+  <div id="notif-banner" style="
+    display:none; position:fixed; top:70px; left:50%; transform:translateX(-50%);
+    background:linear-gradient(135deg,#FF6B35,#FF8C42); color:white;
+    padding:14px 22px; z-index:9999; flex-direction:row; align-items:center;
+    gap:14px; border-radius:16px; box-shadow:0 8px 30px rgba(255,107,53,0.4);
+    max-width:90%; font-size:14px; animation:bounceIn .5s ease-out;
+  ">
+    <span style="font-size:26px;">🔔</span>
+    <div style="flex:1;">
+      <strong style="font-size:15px;">开启每日学习提醒</strong><br>
+      <span style="opacity:.9;">每天早上7点推送今日俚语，点开就学！</span>
+    </div>
+    <div id="notif-status" style="font-size:11px;margin-bottom:4px;"></div>
+    <div style="display:flex;gap:6px;">
+      <button onclick="requestNotificationPermission()" style="
+        background:white;color:#FF6B35;border:none;padding:6px 14px;
+        border-radius:14px;font-weight:bold;cursor:pointer;font-size:12px;
+      ">开启推送</button>
+      <button onclick="dismissNotification()" style="
+        background:rgba(255,255,255,.25);color:white;border:none;
+        padding:6px 10px;border-radius:14px;cursor:pointer;font-size:12px;
+      ">稍后</button>
+    </div>
+  </div>
+
+  <!-- ====== 每日学习提醒弹窗 ====== -->
+  <div id="daily-reminder-modal" style="
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,.6);
+    z-index:10000; align-items:center; justify-content:center; padding:20px;
+  " onclick="if(event.target===this)closeDailyReminder('close')">
+    <div style="
+      background:linear-gradient(145deg,#1A1A2E,#16213E);
+      color:white; border-radius:28px; padding:36px 32px; max-width:400px;width:100%;
+      text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.5);
+      animation:popIn .4s ease-out;
+    ">
+      <div style="font-size:56px;margin-bottom:16px;">🌴☀️</div>
+      <h2 style="font-size:24px;margin-bottom:8px;background:linear-gradient(to right,#FF6B35,#FFD93D);
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      ">早安！今天学什么？</h2>
+      <p style="color:#aaa;font-size:14px;margin-bottom:24px;" id="reminder-date"></p>
+
+      <div style="
+        background:rgba(255,107,53,.15);border:1px solid rgba(255,107,53,.3);
+        border-radius:18px;padding:20px;margin-bottom:24px;text-align:left;
+      ">
+        <div style="font-size:12px;color:#FF6B35;font-weight:700;margin-bottom:6px;">
+          📌 今日俚语 · <span id="reminder-word" style="font-family:'Courier New',monospace;">Chill</span>
+        </div>
+        <p style="font-size:15px;line-height:1.6;color:#ddd;" id="reminder-meaning">
+          放松、冷静、别紧张。加州人万能词。
+        </p>
+      </div>
+
+      <div style="display:flex;gap:10px;">
+        <button onclick="closeDailyReminder('start')" style="
+          flex:1;background:linear-gradient(135deg,#FF6B35,#FF8C42);
+          color:white;border:none;padding:14px;border-radius:16px;
+          font-weight:bold;font-size:15px;cursor:pointer;
+        ">🚀 开始学习</button>
+        <button onclick="closeDailyReminder('close')" style="
+          flex:.4;background:rgba(255,255,255,.1);color:#aaa;
+          border:none;padding:14px;border-radius:16px;cursor:pointer;font-size:14px;
+        ">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 动画 keyframes -->
+  <style>
+    @keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+    @keyframes bounceIn { 0%{opacity:0;transform:translateX(-50%) translateY(-20px) scale(.9)}
+      60%{transform:translateX(-50%) translateY(0) scale(1.02)}
+      100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)} }
+    @keyframes popIn { from{opacity:0;transform:scale(.85)} to{opacity:1;transform:scale(1)} }
+  </style>
+
+</body>
+</html>
